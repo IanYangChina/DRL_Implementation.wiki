@@ -22,18 +22,18 @@ import pybullet_envs
 from drl_implementation import DDPG
 
 ddpg_params = {
-    'prioritised': True,
+    'prioritised': True,            # whether to use prioritised experience replay
     'memory_capacity': int(1e6),
     'actor_learning_rate': 0.001,
     'critic_learning_rate': 0.001,
     'Q_weight_decay': 0.0,
-    'update_interval': 1,
+    'update_interval': 1,           # the number of env steps between two consecutive learning call
     'batch_size': 100,
-    'optimization_steps': 1,
-    'tau': 0.005,
+    'optimization_steps': 1,        # the number of optimizer steps (batches) per learning call
+    'tau': 0.005,                   # for polyak averaging target network update
     'discount_factor': 0.99,
-    'discard_time_limit': True,
-    'warmup_step': 2500,
+    'discard_time_limit': True,     # whether to treat the final step of an episode as an MDP termination
+    'warmup_step': 2500,            # the number of random actions used to collect experiences at the beginning
     'observation_normalization': False,
 
     'training_episodes': 101,
