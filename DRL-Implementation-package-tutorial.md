@@ -1,0 +1,9 @@
+This tutorial will walk you through the usages, building blocks and programing logic of this Pytorch-based Deep Reinforcement Learning implementation package. After the tutorial, you can proceed to create your own agent using common components of modern DRL algorithms available from this package. Have a nice trip!
+
+1. Using off-the-shell agent.
+    1. Work with non-gym-like environments.
+2. What's in the package?
+    1. Overview of the building blocks.
+    2. Base agent class.
+    3. Utility classes.
+3. Tips for your own agent class.
