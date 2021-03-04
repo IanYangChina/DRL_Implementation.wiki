@@ -45,3 +45,15 @@ transition = namedtuple("transition", ('state', 'action', 'value', 'next_state',
 buffer = make_buffer(mem_capacity=1e6, transition_tuple=transition, prioritised=True, seed=12345)
 ```
 The buffer instance is normally called in the interaction codes and the learning codes of a specific agent. The call to store data was integrated into the base agent class (the `_remember(...)` function). So normally, you only need to call `buffer.sample(batch_size=256)` method before updating your neural networks, and `_remember(...)` after every env timestep. Open up an agent script, and look for these two calls in the `_interact(...)` and `_learn(...)` methods.
+
+#### 3. Networks
+The network modules provide policy and critic networks with standard architectures. All MLP networks use a three-layer architecture with 256 hidden units and relu activations. All convolutional encoder networks use a four-conv-layer architecture. Both deterministic and stochastic actor networks are available. They are normally imported in each specific agent class, as different agents use different networks. MLP and Conv networks are stored in separate scripts:
+- `utils.networks_mlp`, see [DDPG](https://github.com/IanYangChina/DRL_Implementation/blob/master/drl_implementation/agent/continuous_action/ddpg.py), [SAC](https://github.com/IanYangChina/DRL_Implementation/blob/master/drl_implementation/agent/continuous_action/sac.py) for how to use MLP networks.
+- `utils.networks_conv`, see [DQN](https://github.com/IanYangChina/DRL_Implementation/blob/master/drl_implementation/agent/discrete_action/dqn.py), [DrQ](https://github.com/IanYangChina/DRL_Implementation/blob/master/drl_implementation/agent/continuous_action/sac_DrQ.py) for how to use Conv networks. Note that image matrices are divided by 255. in the `forward(...)` function of each encoder, if `uint8` values detected.
+
+#### 4. Normalizer
+Another often used component is state-input normalization, which refers to the [Z-score normalization](https://en.wikipedia.org/wiki/Standard_score) in most DRL algorithms. The mean and deviation used to normalize an input are calculated using all the states encountered so far in a training procedure. 
+
+As the replay buffer, the normalizer is setup in the base agent's `__init__` function, which requires the child-agent class to provide some information of the target environment. For example, the dimension of the state space. However, in the child-agent class, the normalizer needs to be called to normalize inputs, store historical states and update the statistics at some point of the training procedure. Open up a state-based agent, and try to look for the call to `self.normalizer...` in the `_interact(...)`, `_select_action(...)` and `_learn(...)` methods.
+
+Note that, the `_save_statistics(...)` and `_load_network(...)` methods in the base agent class will save and load the historical statistics for computing normalization automatically, when not using image inputs.
