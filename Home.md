@@ -11,3 +11,19 @@ This tutorial will walk you through the usages, building blocks and programing l
 After the tutorial, you can proceed to create your own agent using common components of modern DRL algorithms available from this package. Feel free to raise issues. Here are some tips that may help:
 - It is recommended to start by modifying an existing agent.
 - For compatibility, make sure your networks and statistics are saved in dictionaries.
+
+Here's a starting example:
+```
+import time
+import numpy as np
+import torch as T
+import torch.nn.functional as F
+from torch.optim.adam import Adam
+from drl_implementation.agent.agent_base import Agent
+from drl_implementation.agent.utils.networks_mlp import Actor, Critic
+from drl_implementation.agent.utils.exploration_strategy import GaussianNoise
+
+class MyDDPG(Agent):
+    def __init__(self, ...):
+        ...
+```
