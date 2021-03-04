@@ -57,3 +57,10 @@ Another often used component is state-input normalization, which refers to the [
 As the replay buffer, the normalizer is setup in the base agent's `__init__` function, which requires the child-agent class to provide some information of the target environment. For example, the dimension of the state space. However, in the child-agent class, the normalizer needs to be called to normalize inputs, store historical states and update the statistics at some point of the training procedure. Open up a state-based agent, and try to look for the call to `self.normalizer...` in the `_interact(...)`, `_select_action(...)` and `_learn(...)` methods.
 
 Note that, the `_save_statistics(...)` and `_load_network(...)` methods in the base agent class will save and load the historical statistics for computing normalization automatically, when not using image inputs.
+
+#### 5. Other stuff
+
+1. Custom gym environment wrappers can be useful when things like *action repeat*, *frame stack* are needed. It can also be used to convert a state-based environment into an image-based one. I have used two wrappers so far, one for frame stack and another for converting the pybullet-gym environment into image-based tasks. See the [DrQ](https://github.com/IanYangChina/DRL_Implementation/blob/master/drl_implementation/agent/continuous_action/sac_DrQ.py) agent's `__init__` method.
+    - `from drl_implementation.agent.utils.env_wrapper import FrameStack, PixelPybulletGym`
+
+2. Plotting, as always. I have been using some custiom matplotlib functions to visualize performances. You can find usages in the base agent's `_plot_statistics(...)` method. I may switch to other logger and tensorboard in the future, but currently I'm satisfied with them :)
