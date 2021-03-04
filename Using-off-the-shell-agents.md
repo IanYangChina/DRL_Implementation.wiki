@@ -11,7 +11,7 @@ class DDPG(Agent):
 ```
 - `algo_params` should be a Python dictionary that contains algorithmic parameters, such as learning rates.
 - `env` should be an Open AI Gym-like environment **instance**, such as one made like this `env = pybullet_envs.make("Walker2DBulletEnv-v0")`
-- `transition_tuple` should be a Python `namedtuple`. This is used for storing, managing and sampling collected experiences. More details are covered in the [utility section]().
+- `transition_tuple` should be a Python `namedtuple`. This is used for storing, managing and sampling collected experiences. More details are covered in the [utility section](https://github.com/IanYangChina/DRL_Implementation/wiki/Utility-classes).
 - `path` a string that specifies the base directory for saving checkpoints, learning curves, etc.
 - `seed` a random seed number.
 
